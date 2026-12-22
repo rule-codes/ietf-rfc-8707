@@ -2,7 +2,7 @@ public import IETF_RFC_6749
 
 extension IETF.RFC.`8707` {
 
-    @frozen public struct Resource: Hashable, Sendable {
+    @frozen public struct Resource: Hashable {
 
         public let uri: IETF.RFC.`3986`.URI
 

@@ -74,6 +74,12 @@ extension `IETF.RFC.8707 Tests`.Unit {
     }
 
     @Test
+    func `2 a resource is described by the text of its URI`() throws {
+        let resource = try IETF.RFC.`8707`.Resource("https://cal.example.com/")
+        #expect(resource.description == "https://cal.example.com/")
+    }
+
+    @Test
     func `2 a request without resources has none`() throws {
         let request = try IETF.RFC.`6749`.Authorization.Request(query: "response_type=code&client_id=c")
         #expect(try IETF.RFC.`8707`.Authorization.resources(in: request).isEmpty)
