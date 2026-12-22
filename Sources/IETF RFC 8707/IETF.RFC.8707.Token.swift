@@ -1,15 +1,20 @@
 public import IETF_RFC_6749
 
-extension IETF.RFC.`6749`.Token.Request {
+extension IETF.RFC.`8707` {
 
-    public init(
+    @frozen public enum Token {}
+}
+
+extension IETF.RFC.`8707`.Token {
+
+    public static func request(
         code: IETF.RFC.`6749`.Authorization.Code,
         redirectURI: IETF.RFC.`3986`.URI? = nil,
         clientID: IETF.RFC.`6749`.Client.Identifier? = nil,
         resources: [IETF.RFC.`8707`.Resource],
         extensions: [IETF.RFC.`6749`.Parameter] = []
-    ) throws(IETF.RFC.`6749`.Error) {
-        try self.init(
+    ) throws(IETF.RFC.`6749`.Error) -> IETF.RFC.`6749`.Token.Request {
+        try IETF.RFC.`6749`.Token.Request(
             code: code,
             redirectURI: redirectURI,
             clientID: clientID,
@@ -17,9 +22,9 @@ extension IETF.RFC.`6749`.Token.Request {
         )
     }
 
-    public var resources: [IETF.RFC.`8707`.Resource] {
-        get throws(IETF.RFC.`6749`.Error) {
-            try IETF.RFC.`8707`.Resource.resources(in: extensions)
-        }
+    public static func resources(
+        in request: IETF.RFC.`6749`.Token.Request
+    ) throws(IETF.RFC.`6749`.Error) -> [IETF.RFC.`8707`.Resource] {
+        try IETF.RFC.`8707`.Resource.resources(in: request.extensions)
     }
 }

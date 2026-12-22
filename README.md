@@ -1,6 +1,6 @@
 # ietf-rfc-8707
 
-Use this package when an OAuth 2.0 client names the protected resources it wants a token for, or when a server reads them. Make an `IETF.RFC.`8707`.Resource` from an absolute URI; send it with the `IETF.RFC.`6749`.Authorization.Request` or `IETF.RFC.`6749`.Token.Request` initializer that takes `resources:`. A server reads them back with the requests' `resources` property. To combine resources with other extensions, such as PKCE of ietf-rfc-7636, pass each resource's `parameter` in `extensions`. Malformed input throws `IETF.RFC.`6749`.Error`. The package makes no HTTP requests; the authorization code grant itself is ietf-rfc-6749.
+Use this package when an OAuth 2.0 client names the protected resources it wants a token for, or when a server reads them. Make an `IETF.RFC.`8707`.Resource` from an absolute URI; send it with `IETF.RFC.`8707`.Authorization.request(resources:)` or `IETF.RFC.`8707`.Token.request(resources:)`. A server reads them back with `IETF.RFC.`8707`.Authorization.resources(in:)` or `IETF.RFC.`8707`.Token.resources(in:)`. To combine resources with other extensions, such as PKCE of ietf-rfc-7636, pass each resource's `parameter` in `extensions`. Malformed input throws `IETF.RFC.`6749`.Error`. The package makes no HTTP requests; the authorization code grant itself is ietf-rfc-6749.
 
 Class: standard.
 
