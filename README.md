@@ -28,4 +28,6 @@ Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence),
 ### IETF_RFC_8707
 
 - `IETF.RFC.8707` (enum)
+- `IETF.RFC.8707.Authorization` (enum)
 - `IETF.RFC.8707.Resource` (struct)
+- `IETF.RFC.8707.Token` (enum)
