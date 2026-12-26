@@ -2,7 +2,7 @@ public import IETF_RFC_6749
 
 extension IETF.RFC.`8707` {
 
-    @frozen public enum Token {}
+    public enum Token {}
 }
 
 extension IETF.RFC.`8707`.Token {
