@@ -103,6 +103,15 @@ extension `IETF.RFC.8707 Tests`.`Edge Case` {
     }
 
     @Test
+    func `2 a resource that is no URI is refused with the reason of RFC 3986`() throws {
+        let text = "https://api example"
+        let reason = try #require(throws: IETF.RFC.`3986`.Error.self) { try `IETF.RFC.8707 Tests`.uri(text) }
+        #expect(throws: IETF.RFC.`6749`.Error.invalidParameter("resource", reason: "\(reason)")) {
+            try `IETF.RFC.8707 Tests`.Resource(text)
+        }
+    }
+
+    @Test
     func `2 a request with a relative resource is refused when read`() throws {
         let request = try IETF.RFC.`6749`.Token.Request(
             body: "grant_type=authorization_code&code=abc&resource=%2Fapi"
