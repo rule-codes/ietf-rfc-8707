@@ -1,2 +1,0 @@
-description: Use this package when an OAuth 2.0 client names the protected resources it wants a token for, or a server reads them: the `resource` parameter of RFC 8707 on the authorization request and the token request of ietf-rfc-6749.
-class: standard
