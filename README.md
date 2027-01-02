@@ -47,3 +47,7 @@ Module `Tagged` here has the same name as the one of pointfreeco/swift-tagged; t
 - `IETF.RFC.8707.Authorization` (enum)
 - `IETF.RFC.8707.Resource` (struct)
 - `IETF.RFC.8707.Token` (enum)
+
+## Notice
+
+The notices of third-party material are in [NOTICE.md](NOTICE.md).
